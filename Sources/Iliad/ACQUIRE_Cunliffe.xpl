@@ -16,10 +16,13 @@
   <!--<p:output port="result"/>-->
   
   <p:variable name="filename" select="'cunliffe.lexentries.unicode.xml'"/>
+  <!--<p:variable name="filename" select="'cunliffe.hompers.unicode.xml'"/>-->
   
-  <p:variable name="repo"     select="'gregorycrane'"/>
+  <!--<p:variable name="repo"     select="'gregorycrane/Homerica'"/>-->
+  <p:variable name="repo"     select="'wendellpiez/gcHomerica'"/>  
+  
   <p:variable name="filepath"
-    select="('https://github.com', $repo, 'Homerica/raw/refs/heads/master', $filename ) => string-join('/')"/>
+    select="('https://github.com', $repo, 'raw/refs/heads/master', $filename ) => string-join('/')"/>
 
   <!-- The location of the file to be acquired -->
   <p:variable name="already-got-one" select="string(.)">

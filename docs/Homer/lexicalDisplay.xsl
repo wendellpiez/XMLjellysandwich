@@ -31,7 +31,7 @@
         <xsl:call-template name="initialize-lexicon"/>
     </xsl:template>
     
-    <xsl:template match="header | teiHeader"/>
+    <xsl:template match="*:header | teiHeader"/>
     
     <xsl:template match="body/div">
         <details class="book" data-no="{ @n }">

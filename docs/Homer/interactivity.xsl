@@ -15,7 +15,7 @@
     to the HTML namespace -->
     
     
-    <xsl:variable name="cunliffe-file" select="'cunliffe.lexentries.unicode.xml'"/>
+    <xsl:variable name="cunliffe-file" select="'cunliffe-unified_lexica.xml'"/>
     <xsl:variable name="cunliffe"      select="document($cunliffe-file)"/>
     
     <xsl:key name="lexentry-for-lemma" match="tei:div" use="@n"/>
