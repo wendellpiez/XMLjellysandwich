@@ -189,13 +189,27 @@
    <xsl:template mode="lexicography" match="bibl[starts-with(@n,'Perseus:abo:tlg,0012,001:')]" priority="101" >
       <xsl:param name="word" tunnel="true" required="yes"/>
       <xsl:variable name="lineNo">line_{ substring-after(@n,'Perseus:abo:tlg,0012,001:') => replace(':','-') }</xsl:variable>
-      <span class="bibl" data-lineNo="{ $lineNo }">
+      <span class="bibl lnkd" data-lineNo="{ $lineNo }">
          <xsl:if test="$lineNo = $word/parent::*/@id">
-            <xsl:attribute name="class">foundMe bibl</xsl:attribute>
+            <xsl:attribute name="class">foundMe bibl  lnkd</xsl:attribute>
          </xsl:if>
          <xsl:apply-templates mode="#current"/>
       </span>
    </xsl:template>
+   
+   <!--<bibl n="Hom. Il. 11.248">Il. 11.248</bibl>-->
+
+   <xsl:template mode="lexicography" match="bibl[starts-with(@n,'Hom. Il.')]" priority="101" >
+      <xsl:param name="word" tunnel="true" required="yes"/>
+      <xsl:variable name="lineNo">line_{ substring-after(@n,'Hom. Il. ') => replace('\.','-') }</xsl:variable>
+      <span class="bibl lnkd" data-lineNo="{ $lineNo }">
+         <xsl:if test="$lineNo = $word/parent::*/@id">
+            <xsl:attribute name="class">foundMe bibl  lnkd</xsl:attribute>
+         </xsl:if>
+         <xsl:apply-templates mode="#current"/>
+      </span>
+   </xsl:template>
+   
    
    <xsl:template mode="lexicography" match="hi">
       <span class="hi">
