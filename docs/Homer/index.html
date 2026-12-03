@@ -45,9 +45,9 @@ aside#gloss {
 .w { color: sienna }
 span[data-lexentry].w { color: black }
 
-.bibl { font-family: sans-serif; font-size: 95% }
-.lnkd { color: midnightblue }
-.lnkd:hover { text-decoration: underline }
+.bibl { font-family: sans-serif; font-size: 80% }
+.lnkd { color: midnightblue;  padding: 0.2em; }
+.lnkd:hover { background-color: aliceblue; outline: thin dotted blue }
 
 aside p, aside div { margin: 0.2em 0em }
 
@@ -71,7 +71,7 @@ main:has(.book) #patiencePlease { display: none}
 .inView  { outline: thin dotted slateblue; padding: 0.2em; background-color: gainsboro }
 
 .foundMe { outline: thin dotted darkred; padding: 0.2em;
-           background-color: mistyrose; font-weight: bold }
+           background-color: mistyrose; }
 
         </style>
       <script type="text/javascript"
@@ -93,19 +93,15 @@ main:has(.book) #patiencePlease { display: none}
   
 <!-- The PLAN:
   x Add names/places
-  ? Text should be greyed if not found for lookup
+  x Text should be greyed if not found for lookup
   ? A panel provides CSS interactivity for parts of speech
   -->
    <body>
     <header>
       <h1 id="page_title">Cybernetic Iliad</h1>
       <h3>Greek text with English lexicon</h3>
-      <p>The full text of Homer's poem</p>
-      <p>with the <i>Lexicon of the Homeric Dialect</i>, by Richard John Cunliffe</p>
-      <!--<nav style="float:right;clear:all">
-        <button id="clearAll">Clear</button>
-      </nav>-->
-    </header>
+      <p>The full text of Homer's poem, presented with Richard John Cunliffe's <i>Lexicon of the Homeric Dialect</i>.</p>
+     </header>
      <main id="page_body">
        <p style="font-style:italic" id="patiencePlease">... Loading 11MB of <i>ILIAD</i> ...</p>
     </main>
