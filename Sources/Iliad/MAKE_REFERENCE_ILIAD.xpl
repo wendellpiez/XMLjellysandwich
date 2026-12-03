@@ -21,8 +21,8 @@
     <p:with-input port="stylesheet" href="src/treebank-tei-fixup.xsl"/>
   </p:xslt>
   
-  <p:store href="../../docs/Iliad/ILIAD_lexica.xml"  serialization="map { 'indent': true() }"
-    message="STORING ../../docs/Iliad/ILIAD_lexica.xml"/>
+  <p:store href="../../docs/Homer/ILIAD_lexica.xml" 
+    message="STORING ../../docs/Homer/ILIAD_lexica.xml"/>
   
   <!--<p:xslt> use this logic in display instead
       look up *all* terms that have cunliffe lexentries not just the cited ones

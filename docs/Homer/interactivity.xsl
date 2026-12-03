@@ -50,7 +50,7 @@
     </xsl:template>
     
     <xsl:template mode="ixsl:onclick" match="span[contains-token(@class,'ref')]">
-        <xsl:result-document href="#lexicon" method="ixsl:replace-content">
+        <xsl:result-document href="#gloss" method="ixsl:replace-content">
             <p>{ . }: { @data-postag }</p>
             <xsl:sequence>
                 <xsl:apply-templates select="key('lexentry-for-id', @data-target, $cunliffe)"
@@ -59,6 +59,13 @@
         </xsl:result-document>    
     </xsl:template>
     
+    <!--<xsl:template mode="ixsl:onclick" match="button[@id='clearAll']">
+        <xsl:result-document href="#lexicon" method="ixsl:replace-content">
+            <xsl:call-template name="insert-cunliffe-header"/>
+        </xsl:result-document>
+        <xsl:result-document href="#gloss" method="ixsl:replace-content"/>        
+    </xsl:template>-->
+        
     <xsl:template mode="ixsl:onclick" match="span[contains-token(@class,'bibl')]">
         <xsl:for-each select="id(@data-lineNo, ixsl:page())">
             <ixsl:set-property name="open" select="true()" object=".."/>

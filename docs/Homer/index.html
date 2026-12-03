@@ -19,12 +19,21 @@ p.line:before { display: inline-block; text-align: right; width: 6em;
   font-size:80%; color: steelblue; font-family: sans-serif; content: attr(data-no);
   padding-right: 2em;}
 
-aside#lexicon { color: initial; position: fixed;
-  top: 34vh; right: 2vw;
+aside { color: initial; position: fixed;
+  font-size: smaller; padding: 0.4rem;
+  overflow: auto; resize: both;}
+
+aside#lexicon { 
+  top: 34vh; right: 3vw;
   max-height: 62vh;
   width: clamp(10em,24em,60vw);
-  overflow: auto; resize: both;
-  font-size: smaller; padding: 0.4rem;
+  background-color: floralwhite;
+  outline: medium outset slateblue }
+
+aside#gloss { 
+  top: 10vh; right: 3vw;
+  max-height: 34vh;
+  width: clamp(10em,24em,60vw);
   background-color: floralwhite;
   outline: medium outset slateblue }
 
@@ -40,7 +49,7 @@ span[data-lexentry].w { color: black }
 .lnkd { color: midnightblue }
 .lnkd:hover { text-decoration: underline }
 
-#lexicon p, #lexicon div { margin: 0.2em 0em }
+aside p, aside div { margin: 0.2em 0em }
 
 .lexentry > .head { font-size: 120% }
 
@@ -93,6 +102,9 @@ main:has(.book) #patiencePlease { display: none}
       <h3>Greek text with English lexicon</h3>
       <p>The full text of Homer's poem</p>
       <p>with the <i>Lexicon of the Homeric Dialect</i>, by Richard John Cunliffe</p>
+      <!--<nav style="float:right;clear:all">
+        <button id="clearAll">Clear</button>
+      </nav>-->
     </header>
      <main id="page_body">
        <p style="font-style:italic" id="patiencePlease">... Loading 11MB of <i>ILIAD</i> ...</p>
@@ -100,7 +112,8 @@ main:has(.book) #patiencePlease { display: none}
      <aside id="lexicon">
        <h4 style="font-style:italic; margin: 0em">... The lexicon is another 13.9MB ...</h4>
      </aside>
-    <footer>
+     <!--<aside id="gloss">Happens to be empty, nothing inside here </aside>-->
+     <footer>
       <p><b>Cybernetic Iliad</b> is a project of Wendell Piez, 2026.</p>
       <p>License terms for reuse are CC BY-SA.</p>
       

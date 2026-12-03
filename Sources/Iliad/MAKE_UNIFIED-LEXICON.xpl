@@ -48,10 +48,14 @@
   <!-- Too bad, but you can get them from the upstream -->
   <p:delete match="pb"/>
 
+
+    <p:xslt name="bibl-normalizer">
+      <p:with-input port="stylesheet" href="src/bibl-fixup.xsl"/>
+    </p:xslt>
   </p:group>
   
   <p:store serialization="map { 'indent': false() }"
-               href="../../docs/Homer/cunliffe-unified_lexica.xml" 
+               href="../../docs/Homer/cunliffe-unified_lexica1.xml" 
     message="STORING ../../docs/Homer/cunliffe-unified_lexica.xml"/>
   
   <!--<p:xslt> use this logic in display instead
