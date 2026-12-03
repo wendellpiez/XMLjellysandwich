@@ -204,7 +204,7 @@
       <xsl:variable name="lineNo">line_{ substring-after(@n,'Hom. Il. ') => replace('\.','-') }</xsl:variable>
       <span class="bibl lnkd" data-lineNo="{ $lineNo }">
          <xsl:if test="$lineNo = $word/parent::*/@id">
-            <xsl:attribute name="class">foundMe bibl  lnkd</xsl:attribute>
+            <xsl:attribute name="class">foundMe bibl lnkd</xsl:attribute>
          </xsl:if>
          <xsl:apply-templates mode="#current"/>
       </span>

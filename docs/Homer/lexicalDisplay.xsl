@@ -59,6 +59,10 @@
         </span>
     </xsl:template>
     
+    <xsl:template match="@lexentry" priority="101">
+        <xsl:attribute name="data-lexentry" select="."/>
+    </xsl:template>
+    
     <xsl:template match="@*"/>
     
     

@@ -18,7 +18,7 @@
     <xsl:variable name="cunliffe-file" select="'cunliffe-unified_lexica.xml'"/>
     <xsl:variable name="cunliffe"      select="document($cunliffe-file)"/>
     
-    <xsl:key name="lexentry-for-lemma" match="tei:div" use="@n"/>
+    <!--<xsl:key name="lexentry-for-lemma" match="tei:div" use="@n"/>-->
     
     <xsl:key name="lexentry-for-id" match="tei:div" use="@xml:id"/>
     
@@ -36,21 +36,16 @@
     
     <xsl:import href="expand-tb-postagging.xsl"/>
     
-    <xsl:template mode="ixsl:onclick" match="span[contains-token(@class,'w')]">
+    <xsl:template mode="ixsl:onclick" match="span[contains-token(@class,'w')][exists(@data-lexentry)]">
         <xsl:variable name="pos_markup" as="xs:string?">
             <xsl:apply-templates select="@data-postag" mode="expand-pos"/>
         </xsl:variable>
         <xsl:result-document href="#lexicon" method="ixsl:replace-content">
             <p>{ . } ({ @data-postag => substring(1, 1) => $POS() }): { $pos_markup }</p>
-            <xsl:sequence>
-                <xsl:apply-templates select="key('lexentry-for-lemma', @data-lemma, $cunliffe)"
+                <xsl:apply-templates select="key('lexentry-for-id', @data-lexentry, $cunliffe)"
                     mode="lexicography">
                     <xsl:with-param name="word" select="." tunnel="true"/>
                 </xsl:apply-templates>
-                <xsl:on-empty>
-                    <p>[No lexicon entry is found for given lemma { @data-lemma }]</p>
-                </xsl:on-empty>
-            </xsl:sequence>
         </xsl:result-document>    
     </xsl:template>
     
