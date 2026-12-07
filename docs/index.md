@@ -16,6 +16,7 @@ OSCAL demonstrations (originally developed for Balisage 2021) are now at [an off
 
 Quick links - served from this site:
 
+* [Homer](Homer/) - Iliad and Odyssey, full text from PerseusDL, with integrated lexicon (encoded by Crane and Perseus)
 * [Docuscope](docuscope/) - load and examine your XML document
 * [EVE](VerseEngineer/) - the Electronic Verse Engineer
   * [create (and save)](VerseEngineer/) your EVE XML

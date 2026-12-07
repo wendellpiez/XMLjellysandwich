@@ -2,7 +2,9 @@
 
 Starter kit for XSLT 3.0 in the browser using SaxonJS
 
-## Update Dec 2022
+## Update Dec 2026
+
+Some of the demonstrations are showing their age, but it is not the XSLT that is breaking. It tends to be declarative SVG animations.
 
 The demonstrations in this site may use versions of SaxonJS that are no longer current. They still work fine and are kept in place for study and emulation. But only gradually will they be migrated or updated.
 
@@ -21,6 +23,8 @@ An overhaul or reorg will update the guidance as well.
 In `/docs`, find example demonstrations, viewable through Github Pages at http://wendellpiez.github.io/XMLjellysandwich. A couple of these demonstrations serve as lightweight but complete publishing frameworks; others are designed to show some specialized functionality. Each demonstration has its own entry page or pages, source document(s) and transformation(s). Source code for everything is viewable. 
 
 In `/lib`, find XSLTs for making your own (starter) application, operating on your own XML. See further instructions below.
+
+In `/Sources`, back end code for *some* of the application pages.
 
 ## Quick tips
 
