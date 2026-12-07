@@ -25,13 +25,20 @@
     <xsl:import href="cunliffe-html.xsl"/>
     
     <xsl:template match="/" name="incipit">
+        <xsl:call-template name="insert-credits"/>
         <xsl:result-document href="#page_body" method="ixsl:replace-content">
             <xsl:apply-templates/>
         </xsl:result-document>
         <xsl:call-template name="initialize-lexicon"/>
     </xsl:template>
     
-    <xsl:template match="*:header | teiHeader"/>
+    <xsl:template match="header | teiHeader"/>
+    
+    <xsl:template match="header" mode="doing-header">
+        <div class="header">
+            <xsl:apply-templates mode="lexicography"/>
+        </div>
+    </xsl:template>
     
     <xsl:template match="body/div">
         <details class="book" data-no="{ @n }">

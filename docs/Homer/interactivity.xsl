@@ -34,9 +34,19 @@
         </xsl:result-document>
     </xsl:template>
     
+    <xsl:template name="insert-credits">
+        <xsl:result-document href="#credits" method="ixsl:replace-content">
+            <xsl:apply-templates mode="doing-header" select="/*/tei:header"/>
+        </xsl:result-document>
+    </xsl:template>
+    
     <xsl:import href="expand-tb-postagging.xsl"/>
     
-    <xsl:template mode="ixsl:onclick" match="span[contains-token(@class,'w')][exists(@data-lexentry)]">
+    <xsl:template mode="ixsl:onclick" priority="101"
+        match="span[exists(@data-lexentry)]">
+        <!--<xsl:call-template name="highlight-mine"/>-->
+        <xsl:apply-templates mode="mark-linelink" select=".."/>
+        
         <xsl:variable name="pos_markup" as="xs:string?">
             <xsl:apply-templates select="@data-postag" mode="expand-pos"/>
         </xsl:variable>
@@ -49,8 +59,16 @@
         </xsl:result-document>    
     </xsl:template>
     
+    <xsl:template mode="mark-linelink" match="p" expand-text="true">
+        <!--<xsl:result-document href="#history" method="ixsl:append-content">
+            <p>
+                <span class="bibl lnkd" data-lineNo="{ @id }"><span class="title">Il.</span> { @data-no }</span>
+            </p>
+        </xsl:result-document>-->
+    </xsl:template>
+    
     <xsl:template mode="ixsl:onclick" match="span[contains-token(@class,'ref')]">
-        <xsl:result-document href="#gloss" method="ixsl:replace-content">
+        <xsl:result-document href="#lexicon" method="ixsl:replace-content">
             <p>{ . }: { @data-postag }</p>
             <xsl:sequence>
                 <xsl:apply-templates select="key('lexentry-for-id', @data-target, $cunliffe)"
@@ -66,11 +84,32 @@
         <xsl:result-document href="#gloss" method="ixsl:replace-content"/>        
     </xsl:template>-->
         
-    <xsl:template mode="ixsl:onclick" match="span[contains-token(@class,'bibl')]">
+    <!--<xsl:template mode="ixsl:onclick" match="span[contains-token(@class,'bibl')]">
         <xsl:for-each select="id(@data-lineNo, ixsl:page())">
             <ixsl:set-property name="open" select="true()" object=".."/>
-            <xsl:sequence select="ixsl:call(.,'scrollIntoView',[])"/>
+            <xsl:apply-templates mode="mark-linelink" select="."/>
+            <xsl:sequence select="ixsl:call(.,'scrollIntoView', [ map{ 'block': 'center' } ])"/>
         </xsl:for-each>
+    </xsl:template>-->
+    
+    <xsl:key name="spans-by-lemmata" match="span" use="@data-lemma"/>
+    
+    <xsl:key name="spans-by-class"   match="span" use="tokenize(@class,' ')"/>
+    
+    <xsl:template name="highlight-mine">
+        <xsl:apply-templates mode="unhighlight" select="key('spans-by-class','recognized')"/>
+        <xsl:apply-templates mode="highlight" select="key('spans-by-lemmata',@data-lemma)"/>
+        
+    </xsl:template>
+    
+    <xsl:template mode="highlight" match="span">
+        <xsl:variable name="classes" select="@classes => tokenize(' ')"/>
+        <ixsl:set-attribute name="class" select="('recognized',$classes) => distinct-values() => string-join(' ')"/>
+    </xsl:template>
+    
+    <xsl:template mode="unhighlight" match="span">
+        <xsl:variable name="classes" select="@classes => tokenize(' ')"/>
+        <ixsl:set-attribute name="class" select="$classes[not(.='recognized')] => distinct-values() => string-join(' ')"/>
     </xsl:template>
     
 </xsl:stylesheet>

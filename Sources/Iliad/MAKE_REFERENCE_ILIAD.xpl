@@ -21,17 +21,11 @@
     <p:with-input port="stylesheet" href="src/treebank-tei-fixup.xsl"/>
   </p:xslt>
   
+  <p:namespace-rename apply-to="elements" to="http://www.tei-c.org/ns/1.0"/>
+  
+  <p:add-attribute match="/*" attribute-name="id" attribute-value="iliad"/>
+  
   <p:store href="../../docs/Homer/ILIAD_lexica.xml" 
     message="STORING ../../docs/Homer/ILIAD_lexica.xml"/>
-  
-  <!--<p:xslt> use this logic in display instead
-      look up *all* terms that have cunliffe lexentries not just the cited ones
-      passing the cited term ID in from the type for highlighting
-      
-    <p:with-input port="stylesheet" href="src/treebank/annotate-cunliffe.xsl"/>
-  </p:xslt>
-  
-  <p:store href="data/ILIAD_pos-linked.xml"  serialization="map { 'indent': true() }"
-    message="STORING data/ILIAD_pos-linked.xml"/>-->
   
 </p:declare-step>

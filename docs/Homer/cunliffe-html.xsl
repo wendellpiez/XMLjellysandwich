@@ -20,7 +20,7 @@
    
    <xsl:template mode="lexicography" match="teiHeader">
       <details class="teiHeader">
-         <summary>TEI Header</summary>
+         <summary>TEI Header (source data)</summary>
          <xsl:apply-templates mode="#current"/>
       </details>
    </xsl:template>
@@ -44,6 +44,14 @@
          <xsl:apply-templates mode="#current"/>
       </div>
    </xsl:template>
+   
+   <xsl:template mode="lexicography" match="editionStmt">
+      <div class="editionStmt">
+         <h4>Prepared by</h4>
+         <xsl:apply-templates mode="#current"/>
+      </div>
+   </xsl:template>
+   
    <xsl:template mode="lexicography" match="sourceDesc">
       <div class="sourceDesc">
          <xsl:apply-templates mode="#current"/>
@@ -104,7 +112,7 @@
       </span>
    </xsl:template>
    
-   <xsl:template match="teiHeader//*" mode="lexicography" priority="-0.1">
+   <xsl:template match="teiHeader//* | header//*" mode="lexicography" priority="-0.1">
       <span class="{ local-name() }">
          <xsl:apply-templates/>
       </span>
@@ -131,6 +139,19 @@
       <p class="head">
          <xsl:apply-templates mode="#current"/>
       </p>
+   </xsl:template>
+   
+   <xsl:template mode="lexicography" match="resp">
+      <span class="resp">
+         <xsl:text> — </xsl:text>
+         <xsl:apply-templates mode="#current"/>
+      </span>
+   </xsl:template>
+   
+   <xsl:template mode="lexicography" match="respStmt/persName/short"/>
+   
+   <xsl:template mode="lexicography" match="address">
+      <span class="addr"> [<xsl:apply-templates mode="#current"/>]</span>
    </xsl:template>
    
    <xsl:template mode="lexicography" match="title">
@@ -189,12 +210,23 @@
    <xsl:template mode="lexicography" match="bibl[starts-with(@n,'Perseus:abo:tlg,0012,001:')]" priority="101" >
       <xsl:param name="word" tunnel="true" required="yes"/>
       <xsl:variable name="lineNo">line_{ substring-after(@n,'Perseus:abo:tlg,0012,001:') => replace(':','-') }</xsl:variable>
-      <span class="bibl lnkd" data-lineNo="{ $lineNo }">
+      <a class="bibl lnkd" href="iliad.html#{ $lineNo }" target="iliad">
          <xsl:if test="$lineNo = $word/parent::*/@id">
-            <xsl:attribute name="class">foundMe bibl  lnkd</xsl:attribute>
+            <xsl:attribute name="class">foundMe bibl lnkd</xsl:attribute>
          </xsl:if>
          <xsl:apply-templates mode="#current"/>
-      </span>
+      </a>
+   </xsl:template>
+   
+   <xsl:template mode="lexicography" match="bibl[starts-with(@n,'Perseus:abo:tlg,0012,002:')]" priority="101" >
+      <xsl:param name="word" tunnel="true" required="yes"/>
+      <xsl:variable name="lineNo">line_{ substring-after(@n,'Perseus:abo:tlg,0012,002:') => replace(':','-') }</xsl:variable>
+      <a class="bibl lnkd" href="odyssey.html#{ $lineNo }" target="odyssey">
+         <xsl:if test="$lineNo = $word/parent::*/@id">
+            <xsl:attribute name="class">foundMe bibl lnkd</xsl:attribute>
+         </xsl:if>
+         <xsl:apply-templates mode="#current"/>
+      </a>
    </xsl:template>
    
    <!--<bibl n="Hom. Il. 11.248">Il. 11.248</bibl>-->
@@ -202,12 +234,23 @@
    <xsl:template mode="lexicography" match="bibl[starts-with(@n,'Hom. Il.')]" priority="101" >
       <xsl:param name="word" tunnel="true" required="yes"/>
       <xsl:variable name="lineNo">line_{ substring-after(@n,'Hom. Il. ') => replace('\.','-') }</xsl:variable>
-      <span class="bibl lnkd" data-lineNo="{ $lineNo }">
+      <a class="bibl lnkd" href="iliad.html#{ $lineNo }" target="iliad">
          <xsl:if test="$lineNo = $word/parent::*/@id">
             <xsl:attribute name="class">foundMe bibl lnkd</xsl:attribute>
          </xsl:if>
          <xsl:apply-templates mode="#current"/>
-      </span>
+      </a>
+   </xsl:template>
+   
+   <xsl:template mode="lexicography" match="bibl[starts-with(@n,'Hom. Od.')]" priority="101" >
+      <xsl:param name="word" tunnel="true" required="yes"/>
+      <xsl:variable name="lineNo">line_{ substring-after(@n,'Hom. Od. ') => replace('\.','-') }</xsl:variable>
+      <a class="bibl lnkd" href="odyssey.html#{ $lineNo }" target="odyssey">
+         <xsl:if test="$lineNo = $word/parent::*/@id">
+            <xsl:attribute name="class">foundMe bibl lnkd</xsl:attribute>
+         </xsl:if>
+         <xsl:apply-templates mode="#current"/>
+      </a>
    </xsl:template>
    
    
@@ -333,7 +376,7 @@ div { margin-left: 1rem }
 </style>
    </xsl:template>
    <xsl:template priority="-0.4"
-                 match="TEI | teiHeader | fileDesc | titleStmt | respStmt | publicationStmt | sourceDesc | biblStruct | monogr | imprint | encodingDesc | refsDecl | cRefPattern | profileDesc | langUsage | revisionDesc | text | body | pb | div | cit" mode="lexicography">
+      match="TEI | teiHeader | fileDesc | titleStmt | respStmt | editionStmt | publicationStmt | sourceDesc | biblStruct | monogr | imprint | encodingDesc | refsDecl | cRefPattern | profileDesc | langUsage | revisionDesc | text | body | pb | div | cit" mode="lexicography">
       <div class="{name()}">
          <div class="tag">
             <xsl:value-of select="name()"/>: </div>

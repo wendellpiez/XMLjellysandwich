@@ -1,0 +1,149 @@
+<!DOCTYPE HTML>
+<html xmlns="http://www.w3.org/1999/xhtml" id="odyssey">
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+      
+      <title>Cybernetic Odyssey</title>
+      
+      
+      <meta name="viewport" content="width=device-width, initial-scale=1">
+      
+      
+      <link rel="icon" href="../sando1-icon.svg">
+      
+      <style type="text/css" id="xmljellysandwich_css">
+html, body { background-color: linen }
+
+html#odyssey, #odyssey body { background-color: #D1ECEC }
+
+a { color: black; text-decoration: none }
+a:hover { text-decoration: underline }
+
+div.book { margin: 1em }
+p.line { padding-left: 2em; text-indent: -2em; margin: 0em }
+p.line:before { display: inline-block; text-align: right; width: 5em;
+  font-size:80%; color: steelblue; font-family: Calibri, sans-serif; content: attr(data-no);
+  padding-right: 2em;}
+
+aside { color: initial; position: fixed;
+  font-size: smaller; padding: 0.4rem;
+  overflow: auto; resize: both;}
+
+aside#lexicon { 
+  top: 34vh; right: 3vw;
+  max-height: 62vh;
+  width: clamp(10em,24em,60vw);
+  background-color: floralwhite;
+  outline: medium outset slateblue }
+
+#odyssey #lexicon { background-color: aliceblue }
+
+.teiHeader div { margin-left: 1em }
+
+.teiHeader div:before { content: attr(class) ": ";
+  font-size:80%; font-weight: bold; font-family: sans-serif }
+
+
+footer details { margin: 1em 0em; outline: thin solid black; padding: 0.4em;
+  max-width: fit-content }
+footer details .editionStmt { margin-left: 1em }
+footer details .respStmt { padding-left: 2em; text-indent: -2em }
+
+.w { color: sienna }
+span[data-lexentry].w { color: black }
+
+.bibl { font-family: sans-serif; font-size: 80% }
+.lnkd { color: midnightblue;  padding: 0.2em; }
+.lnkd:hover { background-color: aliceblue; outline: thin dotted blue }
+
+aside p, aside div { margin: 0.2em 0em }
+
+.lexentry > .head { font-size: 120% }
+
+.title { font-weight: bold; font-size: 113% }
+main   { border-top: medium groove black; padding-top: 1em; padding-bottom: 1em }
+
+
+header { max-width: 40em; margin: 1em 0em }
+
+footer { border-top: medium groove black; margin-top:1em; padding-top: 1em; font-size: smaller }
+
+#credits { max-width: fit-content }
+
+header *, footer * { margin: 0em }
+
+.head { font-weight: bold }
+div div .head { font-style: italic }
+
+main:has(.book) #patiencePlease { display: none}
+
+.foundMe { outline: thin dotted darkred; padding: 0.2em;
+           background-color: mistyrose; }
+
+ <!-- comments make things clearer --> </style>
+      
+      <script type="text/javascript" src="../lib/saxonjs3/SaxonJS3.rt.js"><!-- parsers are so easily confused --></script>
+      
+      <script>
+window.name = "odyssey";      
+window.onload = function() {
+  SaxonJS.transform(
+    { sourceLocation:     "ODYSSEY_lexica.xml",
+      stylesheetLocation: "lexicalDisplay.sef",
+      initialTemplate:    "incipit" }, "async" );
+}     
+</script></head>
+   
+   
+   <!-- The PLAN:
+  x Add names/places
+  x Text should be greyed if not found for lookup
+  ? A panel provides CSS interactivity for parts of speech
+  -->
+   
+   <body>
+      
+      <header>
+         
+         <h1 id="page_title">Cybernetic Odyssey</h1>
+         
+         <h3>Greek text with English lexicon</h3>
+         
+         <p>With Richard John Cunliffe's <i>Lexicon of the Homeric Dialect</i></p>
+         
+         </header>
+      
+      <main id="page_body">
+         
+         <p style="font-style:italic" id="patiencePlease">... Loading 11MB of <i>ILIAD</i> ...</p>
+         </main>
+      
+      <aside id="lexicon">
+         
+         <h4 style="font-style:italic; margin: 0em">... The lexicon is another 13.9MB ...</h4>
+         </aside>
+      
+      <footer>
+         
+         <p>With thanks to editors, encoders and transcribers.</p>
+         
+         <p>License terms for reuse of this display of open-source data sets are CC BY-SA.</p>
+         
+         <p>Full text with morphology (treebank) data is acquired from <a href="https://github.com/PerseusDL/treebank_data">Perseus Digital Library</a>;</p>
+         
+         <details>
+            <summary>Credits for PerseusDL treebank source (from the header)</summary>
+            
+            <div id="credits">...</div>
+            </details>
+         
+         <p>R J Cunliffe Lexicon is provided in TEI encoding by Perseus and <a href="https://github.com/gregorycrane/homerica">Gregory Crane</a>;</p>
+         
+         <p>This rendition into a web resource is built using <a href="xproc.zone">XProc</a>, XSLT and <a href="https://www.saxonica.com/saxonjs/">SaxonJS from Saxonica</a></p>
+         
+         <p><b>Cybernetic Odyssey</b> is a project of Wendell Piez, 2026.</p>
+      </footer>
+      
+      
+      </body>
+</html>
