@@ -45,27 +45,39 @@
     <xsl:template mode="ixsl:onclick" priority="101"
         match="span[exists(@data-lexentry)]">
         <!--<xsl:call-template name="highlight-mine"/>-->
-        <xsl:apply-templates mode="mark-linelink" select=".."/>
         
         <xsl:variable name="pos_markup" as="xs:string?">
             <xsl:apply-templates select="@data-postag" mode="expand-pos"/>
         </xsl:variable>
         <xsl:result-document href="#lexicon" method="ixsl:replace-content">
-            <p>{ . } ({ @data-postag => substring(1, 1) => $POS() }): { $pos_markup }</p>
-                <xsl:apply-templates select="key('lexentry-for-id', @data-lexentry, $cunliffe)"
-                    mode="lexicography">
-                    <xsl:with-param name="word" select="." tunnel="true"/>
-                </xsl:apply-templates>
+            <p><span class="morph-form">{ . }</span> ({ @data-postag => substring(1, 1) => $POS() }): { $pos_markup }</p>
+            <xsl:apply-templates select="key('lexentry-for-id', @data-lexentry, $cunliffe)"
+                mode="lexicography">
+                <xsl:with-param name="word" select="." tunnel="true"/>
+            </xsl:apply-templates>
         </xsl:result-document>    
     </xsl:template>
     
-    <xsl:template mode="mark-linelink" match="p" expand-text="true">
-        <!--<xsl:result-document href="#history" method="ixsl:append-content">
-            <p>
-                <span class="bibl lnkd" data-lineNo="{ @id }"><span class="title">Il.</span> { @data-no }</span>
-            </p>
-        </xsl:result-document>-->
+    <xsl:template mode="ixsl:onclick" priority="101"
+        match="section[@class='book']/p/span[empty(@data-lexentry)]">
+        <xsl:variable name="morpho-link" as="xs:string" expand-text="true">https://logeion.uchicago.edu/morpho/{ . }</xsl:variable>
+        <xsl:variable name="pos_markup" as="xs:string?">
+            <xsl:apply-templates select="@data-postag" mode="expand-pos"/>
+        </xsl:variable>
+        <xsl:sequence select="ixsl:window() => ixsl:call( 'open', [$morpho-link,'morpho'] )" />    
     </xsl:template>
+    
+    <xsl:template mode="ixsl:onclick" priority="101"
+        match="span[@class='morph-form']">
+        <xsl:variable name="morpho-link" as="xs:string" expand-text="true">https://logeion.uchicago.edu/morpho/{ . }</xsl:variable>
+        <xsl:variable name="pos_markup" as="xs:string?">
+            <xsl:apply-templates select="@data-postag" mode="expand-pos"/>
+        </xsl:variable>
+        <xsl:sequence select="ixsl:window() => ixsl:call( 'open', [$morpho-link,'morpho'] )" />    
+    </xsl:template>
+    
+    
+    
     
     <xsl:template mode="ixsl:onclick" match="span[contains-token(@class,'ref')]">
         <xsl:result-document href="#lexicon" method="ixsl:replace-content">

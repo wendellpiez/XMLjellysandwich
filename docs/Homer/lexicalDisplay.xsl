@@ -41,10 +41,10 @@
     </xsl:template>
     
     <xsl:template match="body/div">
-        <details class="book" data-no="{ @n }">
-            <summary class="title">Book { @n }</summary>
+        <section class="book" data-no="{ @n }" id="book_{ @n }">
+            <!--<summary class="title">Book { @n }</summary>-->
             <xsl:apply-templates/>
-        </details>
+        </section>
     </xsl:template>
     
     <!--<xsl:template match="body/div[position() gt 1]" priority="11"/>
