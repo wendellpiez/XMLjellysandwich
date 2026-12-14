@@ -16,32 +16,38 @@ html, body { background-color: linen }
 
 html#odyssey, #odyssey body { background-color: #D1ECEC }
 
-#book_pulldown { position: fixed; top: 3vh; right: 3vw }
+nav { position: fixed; top: 3vh; right: 3vw }
 
 .morph-form:hover { text-decoration: underline }
 
 a { color: black; text-decoration: none }
 a:hover { text-decoration: underline }
 
-section.book { margin: 1em; border-top: thin solid black; padding-top: 1em; }
+section.book { margin: 1em }
+section + section { border-top: thin solid black; padding-top: 1em }
 
-p.line { padding-left: 2em; text-indent: -2em; margin: 0em }
+p.line { padding-top: 0.2em; padding-left: 2em; text-indent: -2em; margin: 0em }
 p.line:before { display: inline-block; text-align: right; width: 5em;
   font-size:80%; color: steelblue; font-family: Calibri, sans-serif; content: attr(data-no);
   padding-right: 2em;}
 
 aside { color: initial; position: fixed;
   font-size: smaller; padding: 0.4rem;
-  overflow: auto; resize: both;}
+  background-color: floralwhite;
+  outline: medium outset slateblue; overflow: auto; }
+
+aside#tracer { top: 10vh; right: 3vw;
+  max-height: 20vh; width: fit-content }
+
+#tracer > * { margin: 0em }
 
 aside#lexicon { 
   bottom: 3vh; right: 3vw;
-  max-height: 62vh;
+  max-height: 59vh;
   width: clamp(10em,24em,60vw);
-  background-color: floralwhite;
-  outline: medium outset slateblue }
+  resize: both;}
 
-#odyssey #lexicon { background-color: aliceblue }
+#odyssey aside { background-color: aliceblue }
 
 .teiHeader div { margin-left: 1em }
 
@@ -85,6 +91,9 @@ main:has(.book) #patiencePlease { display: none}
 .foundMe { outline: thin dotted darkred; padding: 0.2em;
            background-color: mistyrose; }
 
+.inView { border-top: thin outset gold; border-bottom: thin outset gold;
+           background-color: ghostwhite; }
+
  <!-- comments make things clearer --> </style>
       
       <script type="text/javascript" src="../lib/saxonjs3/SaxonJS3.rt.js"><!-- parsers are so easily confused --></script>
@@ -116,56 +125,60 @@ window.onload = function() {
          
          <p>With Richard John Cunliffe's <i>Lexicon of the Homeric Dialect</i></p>
          
-         <select onchange="window.location.href=this.value" id="book_pulldown">
-            
-            <option value="#book_1">1</option>
-            
-            <option value="#book_2">2</option>
-            
-            <option value="#book_3">3</option>
-            
-            <option value="#book_4">4</option>
-            
-            <option value="#book_5">5</option>
-            
-            <option value="#book_6">6</option>
-            
-            <option value="#book_7">7</option>
-            
-            <option value="#book_8">8</option>
-            
-            <option value="#book_9">9</option>
-            
-            <option value="#book_10">10</option>
-            
-            <option value="#book_11">11</option>
-            
-            <option value="#book_12">12</option>
-            
-            <option value="#book_13">13</option>
-            
-            <option value="#book_14">14</option>
-            
-            <option value="#book_15">15</option>
-            
-            <option value="#book_16">16</option>
-            
-            <option value="#book_17">17</option>
-            
-            <option value="#book_18">18</option>
-            
-            <option value="#book_19">19</option>
-            
-            <option value="#book_20">20</option>
-            
-            <option value="#book_21">21</option>
-            
-            <option value="#book_22">22</option>
-            
-            <option value="#book_23">23</option>
-            
-            <option value="#book_24">24</option>
-            </select>
+         
+         <nav>
+            <button id="clearAll">Clear</button>
+            <select onchange="window.location.href=this.value" id="book_pulldown">
+               
+               <option value="#book_1">1</option>
+               
+               <option value="#book_2">2</option>
+               
+               <option value="#book_3">3</option>
+               
+               <option value="#book_4">4</option>
+               
+               <option value="#book_5">5</option>
+               
+               <option value="#book_6">6</option>
+               
+               <option value="#book_7">7</option>
+               
+               <option value="#book_8">8</option>
+               
+               <option value="#book_9">9</option>
+               
+               <option value="#book_10">10</option>
+               
+               <option value="#book_11">11</option>
+               
+               <option value="#book_12">12</option>
+               
+               <option value="#book_13">13</option>
+               
+               <option value="#book_14">14</option>
+               
+               <option value="#book_15">15</option>
+               
+               <option value="#book_16">16</option>
+               
+               <option value="#book_17">17</option>
+               
+               <option value="#book_18">18</option>
+               
+               <option value="#book_19">19</option>
+               
+               <option value="#book_20">20</option>
+               
+               <option value="#book_21">21</option>
+               
+               <option value="#book_22">22</option>
+               
+               <option value="#book_23">23</option>
+               
+               <option value="#book_24">24</option>
+               </select>
+            </nav>
          
          </header>
       
@@ -173,6 +186,11 @@ window.onload = function() {
          
          <p style="font-style:italic" id="patiencePlease">... Loading 11MB of <i>ILIAD</i> ...</p>
          </main>
+      
+      <aside id="tracer">
+         
+         <h5>Trace</h5>
+         </aside>
       
       <aside id="lexicon">
          

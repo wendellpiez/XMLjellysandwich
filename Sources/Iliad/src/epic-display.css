@@ -3,32 +3,38 @@ html, body { background-color: linen }
 
 html#odyssey, #odyssey body { background-color: #D1ECEC }
 
-#book_pulldown { position: fixed; top: 3vh; right: 3vw }
+nav { position: fixed; top: 3vh; right: 3vw }
 
 .morph-form:hover { text-decoration: underline }
 
 a { color: black; text-decoration: none }
 a:hover { text-decoration: underline }
 
-section.book { margin: 1em; border-top: thin solid black; padding-top: 1em; }
+section.book { margin: 1em }
+section + section { border-top: thin solid black; padding-top: 1em }
 
-p.line { padding-left: 2em; text-indent: -2em; margin: 0em }
+p.line { padding-top: 0.2em; padding-left: 2em; text-indent: -2em; margin: 0em }
 p.line:before { display: inline-block; text-align: right; width: 5em;
   font-size:80%; color: steelblue; font-family: Calibri, sans-serif; content: attr(data-no);
   padding-right: 2em;}
 
 aside { color: initial; position: fixed;
   font-size: smaller; padding: 0.4rem;
-  overflow: auto; resize: both;}
+  background-color: floralwhite;
+  outline: medium outset slateblue; overflow: auto; }
+
+aside#tracer { top: 10vh; right: 3vw;
+  max-height: 20vh; width: fit-content }
+
+#tracer > * { margin: 0em }
 
 aside#lexicon { 
   bottom: 3vh; right: 3vw;
-  max-height: 62vh;
+  max-height: 59vh;
   width: clamp(10em,24em,60vw);
-  background-color: floralwhite;
-  outline: medium outset slateblue }
+  resize: both;}
 
-#odyssey #lexicon { background-color: aliceblue }
+#odyssey aside { background-color: aliceblue }
 
 .teiHeader div { margin-left: 1em }
 
@@ -71,4 +77,7 @@ main:has(.book) #patiencePlease { display: none}
 
 .foundMe { outline: thin dotted darkred; padding: 0.2em;
            background-color: mistyrose; }
+
+.inView { border-top: thin outset gold; border-bottom: thin outset gold;
+           background-color: ghostwhite; }
 

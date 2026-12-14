@@ -52,9 +52,7 @@
         <xsl:result-document href="#lexicon" method="ixsl:replace-content">
             <p><span class="morph-form">{ . }</span> ({ @data-postag => substring(1, 1) => $POS() }): { $pos_markup }</p>
             <xsl:apply-templates select="key('lexentry-for-id', @data-lexentry, $cunliffe)"
-                mode="lexicography">
-                <xsl:with-param name="word" select="." tunnel="true"/>
-            </xsl:apply-templates>
+                mode="lexicography"/>
         </xsl:result-document>    
     </xsl:template>
     
@@ -79,49 +77,62 @@
     
     
     
-    <xsl:template mode="ixsl:onclick" match="span[contains-token(@class,'ref')]">
+    <xsl:template mode="ixsl:onclick" match="span[@class='ref'][exists(@data-target)]" priority="99">
+        
         <xsl:result-document href="#lexicon" method="ixsl:replace-content">
-            <p>{ . }: { @data-postag }</p>
-            <xsl:sequence>
+            <xsl:sequence expand-text="true">
+                <p>[{ ancestor::div[@class='lexentry']/p[@class='head']/string(.) }]</p>
                 <xsl:apply-templates select="key('lexentry-for-id', @data-target, $cunliffe)"
                     mode="lexicography"/>
             </xsl:sequence>
         </xsl:result-document>    
     </xsl:template>
     
-    <!--<xsl:template mode="ixsl:onclick" match="button[@id='clearAll']">
-        <xsl:result-document href="#lexicon" method="ixsl:replace-content">
-            <xsl:call-template name="insert-cunliffe-header"/>
+    <xsl:template mode="ixsl:onclick" match="button[@id='clearAll']">
+        <xsl:call-template name="insert-cunliffe-header"/>
+        <xsl:result-document href="#tracer" method="ixsl:replace-content">
+            <h5>Trace</h5>
         </xsl:result-document>
-        <xsl:result-document href="#gloss" method="ixsl:replace-content"/>        
-    </xsl:template>-->
+        <xsl:apply-templates select="key('lines-by-class',$highlighter)" mode="unhighlight"/>
         
-    <!--<xsl:template mode="ixsl:onclick" match="span[contains-token(@class,'bibl')]">
-        <xsl:for-each select="id(@data-lineNo, ixsl:page())">
-            <ixsl:set-property name="open" select="true()" object=".."/>
-            <xsl:apply-templates mode="mark-linelink" select="."/>
-            <xsl:sequence select="ixsl:call(.,'scrollIntoView', [ map{ 'block': 'center' } ])"/>
-        </xsl:for-each>
-    </xsl:template>-->
+    </xsl:template>
+        
+    <xsl:template mode="ixsl:onclick" match="span[contains-token(@class,'bibl')]">
+        <xsl:variable name="window" as="xs:string" expand-text="true">{ /html/@id }</xsl:variable>
+        <xsl:message>Opening { $window }</xsl:message>
+        <xsl:sequence select="ixsl:window() => ixsl:call('open', [ concat('#',@data-lineNo), $window ] )"/>
+    </xsl:template>
     
     <xsl:key name="spans-by-lemmata" match="span" use="@data-lemma"/>
     
-    <xsl:key name="spans-by-class"   match="span" use="tokenize(@class,' ')"/>
+    <xsl:key name="lines-by-class"   match="p" use="tokenize(@class,' ')"/>
     
-    <xsl:template name="highlight-mine">
+    <!--<xsl:template name="highlight-mine">
         <xsl:apply-templates mode="unhighlight" select="key('spans-by-class','recognized')"/>
         <xsl:apply-templates mode="highlight" select="key('spans-by-lemmata',@data-lemma)"/>
         
+    </xsl:template>-->
+    
+    <xsl:variable name="highlighter" select="'inView'"/>
+    
+    <xsl:template mode="ixsl:onclick" match="p[contains-token(@class,'line')]">
+        <xsl:apply-templates select="." mode="tracing"/>
+        <ixsl:set-attribute name="class" select="(@class => tokenize(' '),$highlighter) => distinct-values() => string-join(' ')"/>
     </xsl:template>
     
-    <xsl:template mode="highlight" match="span">
-        <xsl:variable name="classes" select="@classes => tokenize(' ')"/>
-        <ixsl:set-attribute name="class" select="('recognized',$classes) => distinct-values() => string-join(' ')"/>
+    <xsl:template mode="tracing" match="p">
+        <xsl:result-document href="#tracer" method="ixsl:append-content">
+            <p><span class="bibl lnkd" data-lineNo="{ @id }">
+                <xsl:text>{ if (ancestor::*/@id='odyssey') then 'Od' else 'Il' }. { @data-no }</xsl:text>
+            </span>
+            </p>
+        </xsl:result-document>
+        <xsl:sequence select="ixsl:page()/id('tracer')/child::*[last()]/ixsl:call(.,'scrollIntoView', [])"/>
     </xsl:template>
     
-    <xsl:template mode="unhighlight" match="span">
-        <xsl:variable name="classes" select="@classes => tokenize(' ')"/>
-        <ixsl:set-attribute name="class" select="$classes[not(.='recognized')] => distinct-values() => string-join(' ')"/>
+    <xsl:template mode="unhighlight" match="*">
+        <xsl:variable name="classes" select="@class => tokenize(' ')"/>
+        <ixsl:set-attribute name="class" select="$classes[not(.=$highlighter)] => distinct-values() => string-join(' ')"/>
     </xsl:template>
     
 </xsl:stylesheet>

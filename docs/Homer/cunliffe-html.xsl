@@ -20,7 +20,7 @@
    
    <xsl:template mode="lexicography" match="teiHeader">
       <details class="teiHeader">
-         <summary>TEI Header (source data)</summary>
+         <summary>TEI Header (Cunliffe <i>Lexicon</i>)</summary>
          <xsl:apply-templates mode="#current"/>
       </details>
    </xsl:template>
@@ -208,7 +208,7 @@
    </xsl:template>
    
    <xsl:template mode="lexicography" match="bibl[starts-with(@n,'Perseus:abo:tlg,0012,001:')]" priority="101" >
-      <xsl:param name="word" tunnel="true" required="yes"/>
+      <xsl:param name="word" tunnel="true" select="()"/>
       <xsl:variable name="lineNo">line_{ substring-after(@n,'Perseus:abo:tlg,0012,001:') => replace(':','-') }</xsl:variable>
       <a class="bibl lnkd" href="iliad.html#{ $lineNo }" target="iliad">
          <xsl:if test="$lineNo = $word/parent::*/@id">
@@ -219,7 +219,7 @@
    </xsl:template>
    
    <xsl:template mode="lexicography" match="bibl[starts-with(@n,'Perseus:abo:tlg,0012,002:')]" priority="101" >
-      <xsl:param name="word" tunnel="true" required="yes"/>
+      <xsl:param name="word" tunnel="true" select="()"/>
       <xsl:variable name="lineNo">line_{ substring-after(@n,'Perseus:abo:tlg,0012,002:') => replace(':','-') }</xsl:variable>
       <a class="bibl lnkd" href="odyssey.html#{ $lineNo }" target="odyssey">
          <xsl:if test="$lineNo = $word/parent::*/@id">
@@ -232,7 +232,7 @@
    <!--<bibl n="Hom. Il. 11.248">Il. 11.248</bibl>-->
 
    <xsl:template mode="lexicography" match="bibl[starts-with(@n,'Hom. Il.')]" priority="101" >
-      <xsl:param name="word" tunnel="true" required="yes"/>
+      <xsl:param name="word" tunnel="true" select="()"/>
       <xsl:variable name="lineNo">line_{ substring-after(@n,'Hom. Il. ') => replace('\.','-') }</xsl:variable>
       <a class="bibl lnkd" href="iliad.html#{ $lineNo }" target="iliad">
          <xsl:if test="$lineNo = $word/parent::*/@id">
@@ -243,7 +243,7 @@
    </xsl:template>
    
    <xsl:template mode="lexicography" match="bibl[starts-with(@n,'Hom. Od.')]" priority="101" >
-      <xsl:param name="word" tunnel="true" required="yes"/>
+      <xsl:param name="word" tunnel="true" select="()"/>
       <xsl:variable name="lineNo">line_{ substring-after(@n,'Hom. Od. ') => replace('\.','-') }</xsl:variable>
       <a class="bibl lnkd" href="odyssey.html#{ $lineNo }" target="odyssey">
          <xsl:if test="$lineNo = $word/parent::*/@id">

@@ -59,6 +59,9 @@
     </xsl:template>
     
     <xsl:template match="w">
+        <!--<xsl:variable name="pos_markup" as="xs:string?">
+            <xsl:apply-templates select="@postag" mode="expand-pos"/>
+        </xsl:variable>-->
         <xsl:text>{ preceding-sibling::*[1]/' ' }</xsl:text>
         <span class="w" data-postag="{ @postag }" data-lemma="{ @lemma }">
             <xsl:apply-templates select="@*"/>

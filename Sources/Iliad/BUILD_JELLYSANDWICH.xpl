@@ -88,6 +88,12 @@ window.onload = function() {
       </p:with-input>
     </p:replace>
     
+    <p:replace match="p[@id='patiencePlease']">
+      <p:with-input port="replacement">
+        <p style="font-style:italic" id="patiencePlease">... Loading 9.5MB of <i>ODYSSEY</i> ...</p>
+      </p:with-input>
+    </p:replace>
+    
   </p:group>
   
   <p:store href="../../docs/Homer/odyssey.html" serialization="map{

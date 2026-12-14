@@ -24,6 +24,8 @@
       <h3>Greek text with English lexicon</h3>
       <p>With Richard John Cunliffe's <i>Lexicon of the Homeric Dialect</i></p>
       
+      <nav>
+        <button id="clearAll">Clear</button>
       <select onChange="window.location.href=this.value" id="book_pulldown">
         <option value="#book_1">1</option>
         <option value="#book_2">2</option>
@@ -50,11 +52,15 @@
         <option value="#book_23">23</option>
         <option value="#book_24">24</option>
       </select>
+      </nav>
       
      </header>
      <main id="page_body">
        <p style="font-style:italic" id="patiencePlease">... Loading 11MB of <i>ILIAD</i> ...</p>
     </main>
+     <aside id="tracer">
+       <h5>Trace</h5>
+     </aside>
      <aside id="lexicon">
        <h4 style="font-style:italic; margin: 0em">... The lexicon is another 13.9MB ...</h4>
      </aside>
