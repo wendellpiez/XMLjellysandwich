@@ -37,7 +37,7 @@ aside { color: initial; position: fixed;
   outline: medium outset slateblue; overflow: auto; }
 
 aside#tracer { top: 10vh; right: 3vw;
-  max-height: 20vh; width: fit-content }
+  max-height: 20vh; width: fit-content; min-width: 5em }
 
 #tracer > * { margin: 0em }
 
@@ -91,8 +91,8 @@ main:has(.book) #patiencePlease { display: none}
 .foundMe { outline: thin dotted darkred; padding: 0.2em;
            background-color: mistyrose; }
 
-.inView { border-top: thin outset gold; border-bottom: thin outset gold;
-           background-color: ghostwhite; }
+.inView { outline: thin outset gold;
+          background-color: ghostwhite; }
 
  <!-- comments make things clearer --> </style>
       
@@ -128,7 +128,7 @@ window.onload = function() {
          
          <nav>
             <button id="clearAll">Clear</button>
-            <select onchange="window.location.href=this.value" id="book_pulldown">
+            <select id="book_pulldown" onchange="window.location.href=this.value" onmouseup="document.querySelector(this.value).scrollIntoView()">
                
                <option value="#book_1">1</option>
                
@@ -189,7 +189,7 @@ window.onload = function() {
       
       <aside id="tracer">
          
-         <h5>Trace</h5>
+         <h5>Track</h5>
          </aside>
       
       <aside id="lexicon">

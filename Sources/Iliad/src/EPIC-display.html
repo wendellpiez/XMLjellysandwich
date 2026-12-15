@@ -26,7 +26,8 @@
       
       <nav>
         <button id="clearAll">Clear</button>
-      <select onChange="window.location.href=this.value" id="book_pulldown">
+        <select id="book_pulldown" onchange="window.location.href=this.value"
+        onmouseup="document.querySelector(this.value).scrollIntoView()">
         <option value="#book_1">1</option>
         <option value="#book_2">2</option>
         <option value="#book_3">3</option>
@@ -59,7 +60,7 @@
        <p style="font-style:italic" id="patiencePlease">... Loading 11MB of <i>ILIAD</i> ...</p>
     </main>
      <aside id="tracer">
-       <h5>Trace</h5>
+       <h5>Track</h5>
      </aside>
      <aside id="lexicon">
        <h4 style="font-style:italic; margin: 0em">... The lexicon is another 13.9MB ...</h4>

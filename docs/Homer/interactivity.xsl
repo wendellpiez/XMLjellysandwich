@@ -91,7 +91,7 @@
     <xsl:template mode="ixsl:onclick" match="button[@id='clearAll']">
         <xsl:call-template name="insert-cunliffe-header"/>
         <xsl:result-document href="#tracer" method="ixsl:replace-content">
-            <h5>Trace</h5>
+            <h5>Track</h5>
         </xsl:result-document>
         <xsl:apply-templates select="key('lines-by-class',$highlighter)" mode="unhighlight"/>
         
@@ -99,7 +99,6 @@
         
     <xsl:template mode="ixsl:onclick" match="span[contains-token(@class,'bibl')]">
         <xsl:variable name="window" as="xs:string" expand-text="true">{ /html/@id }</xsl:variable>
-        <xsl:message>Opening { $window }</xsl:message>
         <xsl:sequence select="ixsl:window() => ixsl:call('open', [ concat('#',@data-lineNo), $window ] )"/>
     </xsl:template>
     
@@ -114,6 +113,15 @@
     </xsl:template>-->
     
     <xsl:variable name="highlighter" select="'inView'"/>
+    
+    <xsl:template mode="ixsl:onclick" match="p[contains-token(@class,$highlighter)]" priority="101">
+        <xsl:variable name="lineNo" select="string(@id)"/>
+        <ixsl:set-attribute name="class" select="tokenize(@class,' ')[not(.=$highlighter)] => string-join(' ')"/>
+        <xsl:for-each select="id('tracer')/child::p[span/@data-lineNo=$lineNo]">
+            <xsl:message>poo!</xsl:message>
+            <xsl:result-document href="?." method="ixsl:replace-element"/>            
+        </xsl:for-each>
+    </xsl:template>
     
     <xsl:template mode="ixsl:onclick" match="p[contains-token(@class,'line')]">
         <xsl:apply-templates select="." mode="tracing"/>
