@@ -1,7 +1,9 @@
 
-html, body { background-color: linen }
+html, body { background-color: cornsilk;
+  background: linear-gradient( linen, cornsilk ) }
 
-html#odyssey, #odyssey body { background-color: #D1ECEC }
+html#odyssey, #odyssey body { background-color: #D1ECEC;
+ background: linear-gradient( skyblue, #D1ECEC )}
 
 nav { position: fixed; top: 3vh; right: 3vw }
 

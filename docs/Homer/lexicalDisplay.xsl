@@ -9,11 +9,12 @@
     extension-element-prefixes="ixsl"
     expand-text="true"
     version="3.0">
-    
-    
+   
     <!-- 
     Additionally: a control panel to bold verbs by person and mood and nouns by number+case
-      (checkboxes)
+NOUNS - cases color, plurals italic
+VERBS - plurals italic, moods/tenses/voices - bold with colors? background colors?
+(checkboxes)
       CASE nom voc gen dat acc
       NUMBER singular dual plural
       PERSON 1st/2nd/3rd person

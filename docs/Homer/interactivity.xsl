@@ -52,7 +52,9 @@
         <xsl:result-document href="#lexicon" method="ixsl:replace-content">
             <p><span class="morph-form">{ . }</span> ({ @data-postag => substring(1, 1) => $POS() }): { $pos_markup }</p>
             <xsl:apply-templates select="key('lexentry-for-id', @data-lexentry, $cunliffe)"
-                mode="lexicography"/>
+                mode="lexicography">
+                <xsl:with-param name="word" tunnel="true" select="."/>
+            </xsl:apply-templates>
         </xsl:result-document>    
     </xsl:template>
     
